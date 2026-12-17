@@ -48,6 +48,38 @@ _io = [
         Subsignal("rx_n", Pins("T1 P3")),
     ),
 
+    ("ddram", 0,
+        # From https://docs.altera.com/r/docs/683106/current/ddr4-board-design-guidelines
+        # and https://adaptivesupport.amd.com/s/question/0D54U00007hEdsBSAS/ultrascale-mig-ddr4-is-it-possible-to-use-pod12-standard-instead-of-sstl12?language=en_US
+        # DDR4 JEDEC signaling standard:
+        # SSTL-12: for address and command pins.
+        # POD-12: for DQ, DQS, and DBIn.
+        # There are NO external termination, use digitally-controlled impedance (DCI)
+     
+        Subsignal("dqs_p", Pins("AE2 AD2"), IOStandard("DIFF_POD12_DCI")),
+        Subsignal("dqs_n", Pins("AF2 AD1"), IOStandard("DIFF_POD12_DCI")),
+        Subsignal("dq",
+            Pins("AG1 AF1 AH1 AH2 AF3 AE3 AH3 AG3 AC1 AB1 AC2 AB2 AB3 AB4 AC3 AC4"),
+            IOStandard("POD12_DCI"),
+        ),
+        Subsignal("dm", Pins("AG4 AD5"), IOStandard("POD12_DCI")),
+
+        Subsignal("a", Pins("AG8 AB8 AF8 AC8 AF7 AD7 AH7 AE9 AH8 AC9 AE7 AH9 AC6 AD9"),
+            IOStandard("SSTL12_DCI"),
+        ),
+        Subsignal("ba", Pins("AH6 AC7"), IOStandard("SSTL12_DCI")),
+        Subsignal("ras_b", Pins("AB5"), IOStandard("SSTL12_DCI")),
+        Subsignal("cas_b", Pins("AB7"), IOStandard("SSTL12_DCI")),
+        Subsignal("we_b", Pins("AF6"), IOStandard("SSTL12_DCI")),
+        Subsignal("act_b", Pins("AD6"), IOStandard("SSTL12_DCI")),
+        Subsignal("cs_b", Pins("AB6"), IOStandard("SSTL12_DCI")),
+        Subsignal("bg", Pins("AE8"), IOStandard("SSTL12_DCI")),
+        Subsignal("rst", Pins("AG9"), IOStandard("SSTL12_DCI")),
+        Subsignal("cke", Pins("AE4"), IOStandard("SSTL12_DCI")),
+        Subsignal("odt", Pins("AH4"), IOStandard("SSTL12_DCI")),
+        Subsignal("clk_p", Pins("AG6"), IOStandard("DIFF_SSTL12_DCI")),
+        Subsignal("clk_n", Pins("AG5"), IOStandard("DIFF_SSTL12_DCI")),
+    ),
 ]
 
 _connectors = [
